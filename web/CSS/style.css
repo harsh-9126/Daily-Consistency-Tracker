@@ -1,0 +1,17 @@
+body{
+font-family: Arial;
+background-color:#f2f2f2;
+}
+
+h2{
+color:#333;
+}
+
+table{
+background:white;
+border-collapse:collapse;
+}
+
+td,th{
+padding:10px;
+}
