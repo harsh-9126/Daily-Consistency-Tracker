@@ -2,6 +2,7 @@
 
 <head>
 <title>Register</title>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/register.css">
 </head>
 
 <body>

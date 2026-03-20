@@ -2,6 +2,7 @@
 
 <head>
 <title>Add Task</title>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/addTask.css">
 </head>
 
 <body>

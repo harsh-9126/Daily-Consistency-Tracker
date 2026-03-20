@@ -5,6 +5,7 @@
 
 <head>
 <title>Dashboard</title>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/dashboard.css">
 </head>
 
 <body>

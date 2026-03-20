@@ -4,6 +4,7 @@
 <html>
 <head>
 <title>Analytics</title>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/analytics.css">
 </head>
 
 <body>
