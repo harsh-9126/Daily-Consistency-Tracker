@@ -7,8 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytics - Daily Consistency Tracker</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/analytics.css">
-</head>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css"></head>
 <body>
     <div class="container">
         <%
@@ -65,15 +64,15 @@
                         <td><%=totalTasks%></td>
                     </tr>
                     <tr>
-                        <td>Completed Tasks</td>
+                        <td class="completed">Completed Tasks</td>
                         <td><%=completedTasks%></td>
                     </tr>
                     <tr>
-                        <td>Pending Tasks</td>
+                        <td class="pending">Pending Tasks</td>
                         <td><%=pendingTasks%></td>
                     </tr>
                     <tr>
-                        <td>Running Tasks</td>
+                        <td class="running">Running Tasks</td>
                         <td><%=runningTasks%></td>
                     </tr>
                 </tbody>

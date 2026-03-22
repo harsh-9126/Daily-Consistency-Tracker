@@ -6,8 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Daily Consistency Tracker</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/dashboard.css">
-</head>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css"></head>
 <body>
     <div class="header">
         <h2>Daily Consistency Tracker</h2>

@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Daily Consistency Tracker</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/register.css">
-</head>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css"></head>
 <body>
     <div class="register-container">
         <h2>User Registration</h2>

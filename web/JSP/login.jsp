@@ -1,30 +1,41 @@
-<html>
+<%@ page language="java" %>
 
+<html>
 <head>
 <title>Login</title>
-<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/login.css">
+
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css">
 </head>
 
 <body>
 
-<h2>Login</h2>
+<div class="center-box">
 
-<form action="<%=request.getContextPath()%>/LoginServlet" method="post">
+    <div class="form-card">
 
-Email:
-<input type="email" name="email"><br><br>
+        <h2>Login</h2>
 
-Password:
-<input type="password" name="password"><br><br>
+        <form action="<%=request.getContextPath()%>/LoginServlet" method="post">
 
-<button type="submit">Login</button>
+            Email:
+            <input type="email" name="email" required>
 
-</form>
+            Password:
+            <input type="password" name="password" required>
 
-<br>
+            <br><br>
 
-<a href="register.jsp">Register</a>
+            <button type="submit">Login</button>
+
+        </form>
+
+        <br>
+
+        <a href="register.jsp">New User? Register</a>
+
+    </div>
+
+</div>
 
 </body>
-
 </html>

@@ -1,97 +1,83 @@
 <%@ page import="java.sql.*" %>
 <%@ page import="com.dct.util.DBConnection" %>
+<%@ page import="com.dct.model.UserBean" %>
 
 <html>
 <head>
 <title>Analytics</title>
-<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/analytics.css">
+
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css">
 </head>
 
 <body>
 
-    
+<div class="container">
+
+<h2>Analytics</h2>
+
 <%
 UserBean user = (UserBean) session.getAttribute("user");
-int score = user.getTotalScore();
 %>
 
-<h2>Task Analytics</h2>
-
-<h3>Total Score : <%=score%></h3>
-
-<%@ page import="java.sql.*" %>
-<%@ page import="com.dct.util.DBConnection" %>
-
-<%@ page import="com.dct.model.UserBean" %>
+<h3>Total Score: <%=user.getTotalScore()%></h3>
 
 <%
 Connection con = DBConnection.getConnection();
 Statement st = con.createStatement();
 
-int totalTasks = 0;
-int completedTasks = 0;
-int pendingTasks = 0;
-int runningTasks = 0;
+int total=0,completed=0,pending=0,running=0;
 
 ResultSet rs;
 
-rs = st.executeQuery("SELECT COUNT(*) FROM tasks");
-if(rs.next()){
-    totalTasks = rs.getInt(1);
-}
+PreparedStatement ps = con.prepareStatement(
+    "SELECT COUNT(*) FROM tasks WHERE user_id=?"
+);
+ps.setInt(1, user.getUserId());
+rs = ps.executeQuery();
+if(rs.next()) total = rs.getInt(1);
 
-rs = st.executeQuery("SELECT COUNT(*) FROM tasks WHERE status='Completed'");
-if(rs.next()){
-    completedTasks = rs.getInt(1);
-}
+PreparedStatement ps2 = con.prepareStatement(
+    "SELECT COUNT(*) FROM tasks WHERE status='Completed' AND user_id=?"
+);
+ps2.setInt(1, user.getUserId());
+rs = ps2.executeQuery();
+if(rs.next()) completed = rs.getInt(1);
 
-rs = st.executeQuery("SELECT COUNT(*) FROM tasks WHERE status='Pending'");
-if(rs.next()){
-    pendingTasks = rs.getInt(1);
-}
+PreparedStatement ps3 = con.prepareStatement(
+    "SELECT COUNT(*) FROM tasks WHERE status='Pending' AND user_id=?"
+);
+ps3.setInt(1, user.getUserId());
+rs = ps3.executeQuery();
+if(rs.next()) pending = rs.getInt(1);
 
-rs = st.executeQuery("SELECT COUNT(*) FROM tasks WHERE status='Running'");
-if(rs.next()){
-    runningTasks = rs.getInt(1);
-}
+PreparedStatement ps4 = con.prepareStatement(
+    "SELECT COUNT(*) FROM tasks WHERE status='Running' AND user_id=?"
+);
+ps4.setInt(1, user.getUserId());
+rs = ps4.executeQuery();
+if(rs.next()) running = rs.getInt(1);
 %>
 
-<table border="1">
+<div class="section">
 
-<tr>
-<th>Metric</th>
-<th>Value</th>
-</tr>
+<table>
 
-<tr>
-<td>Total Tasks</td>
-<td><%=totalTasks%></td>
-</tr>
+<tr><th>Metric</th><th>Value</th></tr>
 
-<tr>
-<td>Completed Tasks</td>
-<td><%=completedTasks%></td>
-</tr>
-
-<tr>
-<td>Pending Tasks</td>
-<td><%=pendingTasks%></td>
-</tr>
-
-<tr>
-<td>Running Tasks</td>
-<td><%=runningTasks%></td>
-</tr>
+<tr><td>Total Tasks</td><td><%=total%></td></tr>
+<tr><td>Completed</td><td><%=completed%></td></tr>
+<tr><td>Pending</td><td><%=pending%></td></tr>
+<tr><td>Running</td><td><%=running%></td></tr>
 
 </table>
 
+</div>
+
 <br>
 
-<a href="<%=request.getContextPath()%>/DownloadAnalyticsPDFServlet">
-Download Analytics Report (PDF)
-</a>
+<a href="<%=request.getContextPath()%>/DownloadAnalyticsPDFServlet">Download Analytics Report</a>
 
-<a href="<%=request.getContextPath()%>/DashboardServlet">Back to Dashboard</a>
+</div>
 
 </body>
 </html>

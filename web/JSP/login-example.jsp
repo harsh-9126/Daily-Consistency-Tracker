@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Daily Consistency Tracker</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/login.css">
-</head>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css"></head>
 <body>
     <div class="login-container">
         <h2>Login</h2>

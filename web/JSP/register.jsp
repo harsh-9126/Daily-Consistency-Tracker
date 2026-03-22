@@ -1,33 +1,44 @@
-<html>
+<%@ page language="java" %>
 
+<html>
 <head>
 <title>Register</title>
-<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/register.css">
+
+<link rel="stylesheet" href="<%=request.getContextPath()%>/CSS/style.css">
 </head>
 
 <body>
 
-<h2>User Registration</h2>
+<div class="center-box">
 
-<form action="<%=request.getContextPath()%>/RegisterServlet" method="post">
+    <div class="form-card">
 
-Name:
-<input type="text" name="name"><br><br>
+        <h2>Register</h2>
 
-Email:
-<input type="email" name="email"><br><br>
+        <form action="<%=request.getContextPath()%>/RegisterServlet" method="post">
 
-Password:
-<input type="password" name="password"><br><br>
+            Name:
+            <input type="text" name="name" required>
 
-<button type="submit">Register</button>
+            Email:
+            <input type="email" name="email" required>
 
-</form>
+            Password:
+            <input type="password" name="password" required>
 
-<br>
+            <br><br>
 
-<a href="login.jsp">Login</a>
+            <button type="submit">Register</button>
+
+        </form>
+
+        <br>
+
+        <a href="login.jsp">Already have account? Login</a>
+
+    </div>
+
+</div>
 
 </body>
-
 </html>
