@@ -1,2 +1,20 @@
-/build/
-/dist/
+# IntelliJ
+.idea/
+
+# NetBeans
+nbproject/private/
+
+# Build
+build/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Compiled files
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
